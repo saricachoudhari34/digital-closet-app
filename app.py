@@ -11,7 +11,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 app = Flask(__name__)
-app.secret_key = "closet-app-secret-123"
+app.secret_key = os.getenv("SECRET_KEY", "dev-only-change-me")
 
 DB = "closet.db"
 
@@ -248,4 +248,4 @@ def virtual_tryon():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=os.getenv("FLASK_DEBUG") == "1")
