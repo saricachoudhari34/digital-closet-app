@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Wardrobe</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="hdr">
+  <div>
+    <h1>The Wardrobe</h1>
+    <p class="subtitle">Digital Closet</p>
+  </div>
+  <div class="hdr-right">
+    <span class="spill" id="totalCount">0 items</span>
+    <span class="spill" id="outfitCount">0 looks</span>
+  </div>
+</header>
+
+<nav class="nav">
+  <div class="nav-tab on" data-tab="closet">My Closet</div>
+  <div class="nav-tab" data-tab="add">Add Item</div>
+  <div class="nav-tab" data-tab="generate">Generate Outfit</div>
+  <div class="nav-tab" data-tab="saved">Saved Looks</div>
+  <div class="nav-tab" data-tab="stylist">✦ AI Stylist</div>
+  <div class="nav-tab" data-tab="tryon">✦ Virtual Try-On</div>
+</nav>
+
+<main class="wrap">
+
+  <!-- MY CLOSET -->
+  <section class="page on" id="page-closet">
+    <div class="fbar">
+      <span class="chip on" data-filter="all">All</span>
+      <span class="chip" data-filter="Tops">Tops</span>
+      <span class="chip" data-filter="Bottoms">Bottoms</span>
+      <span class="chip" data-filter="Dresses">Dresses</span>
+      <span class="chip" data-filter="Shoes">Shoes</span>
+      <span class="chip" data-filter="Outerwear">Outerwear</span>
+      <span class="chip" data-filter="Accessories">Accessories</span>
+      <span class="chip" data-filter="fav">❤ Favorites</span>
+    </div>
+    <div class="cgrid" id="cgrid"></div>
+    <div id="cempty" class="empty" style="display:none">
+      <h3>Your closet is empty</h3>
+      <p>Start building your digital wardrobe.</p>
+      <button class="btn-primary" onclick="switchTab('add')">Add First Item</button>
+    </div>
+  </section>
+
+  <!-- ADD ITEM -->
+  <section class="page" id="page-add">
+    <div class="dropz" id="dropz">
+      <div class="dic">📷</div>
+      <h3>Drop your clothing photo here</h3>
+      <p>or click to browse from your device</p>
+      <button class="btn-primary" id="choosePhotoBtn">Choose Photo</button>
+    </div>
+    <input type="file" id="fileInput" accept="image/*" hidden>
+
+    <div class="tform" id="tform">
+      <h3>Tag this item</h3>
+      <div class="fgrid">
+        <img id="pthumb" class="pthumb" src="" alt="preview">
+        <div class="ffields">
+          <div class="field">
+            <label class="flbl">Item Name</label>
+            <input type="text" class="ninput" id="iname" placeholder="e.g. White linen shirt">
+          </div>
+          <div class="field">
+            <label class="flbl">Category</label>
+            <div class="tgrp" id="cgrp">
+              <span class="tbtn" data-group="cat">Tops</span>
+              <span class="tbtn" data-group="cat">Bottoms</span>
+              <span class="tbtn" data-group="cat">Dresses</span>
+              <span class="tbtn" data-group="cat">Shoes</span>
+              <span class="tbtn" data-group="cat">Outerwear</span>
+              <span class="tbtn" data-group="cat">Accessories</span>
+            </div>
+          </div>
+          <div class="field">
+            <label class="flbl">Vibe / Occasion</label>
+            <div class="tgrp" id="vgrp">
+              <span class="tbtn multi" data-group="vibe">Casual</span>
+              <span class="tbtn multi" data-group="vibe">Work</span>
+              <span class="tbtn multi" data-group="vibe">Date Night</span>
+              <span class="tbtn multi" data-group="vibe">Gym</span>
+              <span class="tbtn multi" data-group="vibe">Formal</span>
+            </div>
+          </div>
+          <div class="field">
+            <label class="flbl">Weather</label>
+            <div class="tgrp" id="wgrp">
+              <span class="tbtn multi" data-group="weather">Hot</span>
+              <span class="tbtn multi" data-group="weather">Mild</span>
+              <span class="tbtn multi" data-group="weather">Cold</span>
+              <span class="tbtn multi" data-group="weather">Rainy</span>
+            </div>
+          </div>
+          <div class="field">
+            <label class="flbl">Color</label>
+            <div class="cdots" id="cdots"></div>
+          </div>
+          <div class="toggle-row">
+            <button class="tog" id="favtog"></button>
+            <span class="togl">Mark as favorite <span class="hint">(shows up more in outfits)</span></span>
+          </div>
+          <div class="toggle-row">
+            <button class="tog" id="laundrytog"></button>
+            <span class="togl">Currently in laundry <span class="hint">(excluded from outfit generator)</span></span>
+          </div>
+          <button class="btn-sage" id="saveItemBtn">Save to Closet</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GENERATE OUTFIT -->
+  <section class="page" id="page-generate">
+    <div class="gctrl">
+      <span class="glbl">Vibe:</span>
+      <span class="chip on" data-gfilter="vibe" data-val="all">Any</span>
+      <span class="chip" data-gfilter="vibe" data-val="Casual">Casual</span>
+      <span class="chip" data-gfilter="vibe" data-val="Work">Work</span>
+      <span class="chip" data-gfilter="vibe" data-val="Date Night">Date Night</span>
+      <span class="chip" data-gfilter="vibe" data-val="Formal">Formal</span>
+    </div>
+    <div class="gctrl" style="margin-bottom:16px">
+      <span class="glbl">Weather:</span>
+      <span class="chip on" data-gfilter="weather" data-val="all">Any</span>
+      <span class="chip" data-gfilter="weather" data-val="Hot">Hot</span>
+      <span class="chip" data-gfilter="weather" data-val="Cold">Cold</span>
+      <span class="chip" data-gfilter="weather" data-val="Rainy">Rainy</span>
+    </div>
+    <button class="btn-primary" id="genBtn">✦ Generate Random Outfit</button>
+
+    <div class="odisp" id="odisp" style="display:none">
+      <div class="odisp-header">
+        <h3>Today's Look</h3>
+        <span id="ovlbl" class="vibe-label"></span>
+      </div>
+      <div class="oitems" id="oitems"></div>
+      <div class="oacts">
+        <button class="btn-blush" id="saveOutfitBtn">Save This Look</button>
+        <button class="btn-outline" id="regenBtn">Regenerate All</button>
+      </div>
+    </div>
+
+    <div class="flatlay-wrap" id="flatlayWrap" style="display:none">
+      <div class="flatlay-hdr">
+        <h4>Flat Lay Preview</h4>
+        <span class="flatlay-sub">Styled spread of your outfit</span>
+      </div>
+      <div class="flatlay-canvas" id="flatlayCanvas"></div>
+    </div>
+
+    <div id="gempty" class="empty">
+      <h3>Ready to style you</h3>
+      <p>Add at least a Top + Bottom + Shoes, or a Dress + Shoes to generate an outfit.</p>
+      <button class="btn-primary" onclick="switchTab('add')">Add Clothes First</button>
+    </div>
+  </section>
+
+  <!-- SAVED LOOKS -->
+  <section class="page" id="page-saved">
+    <div class="sec-title">Saved Looks <span class="cbadge" id="sbadge">0</span></div>
+    <div id="slooks"></div>
+    <div id="sempty" class="empty" style="display:none">
+      <h3>No saved looks yet</h3>
+      <p>Generate an outfit and save it to build your collection.</p>
+    </div>
+  </section>
+
+  <!-- AI STYLIST -->
+  <section class="page" id="page-stylist">
+    <div class="stylist-card">
+      <div class="stylist-header">
+        <div class="stylist-avatar">✦</div>
+        <div>
+          <h3>AI Stylist</h3>
+          <p class="stylist-desc">Powered by Ollama — running locally on your machine</p>
+        </div>
+      </div>
+      <div class="quick-prompts">
+        <p class="flbl">Quick questions</p>
+        <div class="qprompts-row">
+          <span class="qprompt" onclick="setPrompt(this)">What should I wear to work today?</span>
+          <span class="qprompt" onclick="setPrompt(this)">Suggest a date night outfit from my closet</span>
+          <span class="qprompt" onclick="setPrompt(this)">What colors in my closet go well together?</span>
+          <span class="qprompt" onclick="setPrompt(this)">How can I make my casual outfits look more polished?</span>
+          <span class="qprompt" onclick="setPrompt(this)">What am I missing in my wardrobe?</span>
+        </div>
+      </div>
+      <div class="chat-box" id="chatBox">
+        <div class="chat-msg ai">
+          <span>Hey! I'm your personal AI stylist. Ask me anything about your wardrobe — outfit ideas, color combos, what to wear for any occasion. I can see everything in your closet!</span>
+        </div>
+      </div>
+      <div class="chat-input-row">
+        <input type="text" class="chat-input" id="chatInput" placeholder="Ask your stylist anything...">
+        <button class="btn-primary" id="sendBtn">Send</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIRTUAL TRY-ON -->
+  <section class="page" id="page-tryon">
+    <div class="tryon-card">
+      <div class="tryon-header">
+        <h3>Virtual Try-On</h3>
+        <p class="tryon-desc">Upload your photo and pick a garment from your closet. AI will dress you in it. Powered by HuggingFace IDM-VTON — completely free.</p>
+      </div>
+      <div class="tryon-panels">
+        <div class="tpanel" id="personPanel">
+          <div class="tp-icon">🧍</div>
+          <div class="tp-lbl">Your Photo</div>
+          <div class="tp-sub">Tap to upload</div>
+        </div>
+        <div class="tpanel" id="garmentPanel">
+          <div class="tp-icon">👗</div>
+          <div class="tp-lbl">Garment</div>
+          <div class="tp-sub">Select from closet below</div>
+        </div>
+      </div>
+      <input type="file" id="personInput" accept="image/*" hidden>
+
+      <label class="flbl" style="display:block;margin-bottom:8px">Select garment from your closet</label>
+      <div class="tryon-picker" id="tryonPicker"></div>
+
+      <div class="tryon-note">
+        ✦ First request may take 30-60 seconds while the model loads on HuggingFace servers. Subsequent requests are faster.
+      </div>
+
+      <div class="tryon-actions">
+        <button class="btn-primary" id="tryonBtn">✦ Generate Try-On</button>
+        <button class="btn-outline" id="clearTryonBtn">Clear</button>
+      </div>
+
+      <div class="loading-box" id="tryonLoading" style="display:none">
+        <div class="spin"></div>
+        <p>AI is styling you... please wait up to 60 seconds</p>
+      </div>
+
+      <div class="tryon-result" id="tryonResult" style="display:none">
+        <img id="tryonResultImg" src="" alt="Try-on result">
+        <div class="tr-footer">
+          <span>Powered by HuggingFace IDM-VTON</span>
+          <a id="tryonDownload" download="tryon-result.jpg">Download</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

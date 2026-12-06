@@ -1,0 +1,8 @@
+.env
+closet.db
+*.db
+__pycache__/
+*.pyc
+venv/
+.venv/
+digital-closet/
