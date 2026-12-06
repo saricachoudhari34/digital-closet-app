@@ -32,7 +32,7 @@ Images are uploaded to [imgbb](https://imgbb.com) (free API key) so Replicate re
    ```
    python app.py
    ```
-4. Open http://127.0.0.1:5000
+4. Open https://digital-closet-app.onrender.com/
 
 The SQLite database (`closet.db`) is created automatically on first run.
 
